@@ -48,9 +48,9 @@ FITNESS_FILE   = os.path.join(os.path.dirname(__file__), "fitness_data.yaml")
 CORR_HTML      = os.path.join(os.path.dirname(__file__), "correlations.html")
 HTML_FILE      = os.path.join(os.path.dirname(__file__), "models.html")
 
-STRAVA_DB  = os.path.expanduser("~/projects/2026/strava-database/strava.db")
-WHOOP_DB   = os.path.expanduser("~/projects/2026/whoop-database/whoop.db")
-GARMIN_DB  = os.path.expanduser("~/projects/2026/garmin-database/garmin.db")
+STRAVA_DB  = os.path.expanduser("~/projects/2026/03-strava-database/strava.db")
+WHOOP_DB   = os.path.expanduser("~/projects/2026/03-whoop-database/whoop.db")
+GARMIN_DB  = os.path.expanduser("~/projects/2026/03-garmin-database/garmin.db")
 
 BIRTH_YEAR = 1989
 

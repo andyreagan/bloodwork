@@ -3,9 +3,9 @@ PYTHON ?= uv run --no-project --with pyyaml python3
 
 # Wearable databases the pages are built from; listing them as
 # prerequisites makes `make` rebuild when the data changes, not only the code.
-STRAVA_DB = $(HOME)/projects/2026/strava-database/strava.db
-WHOOP_DB  = $(HOME)/projects/2026/whoop-database/whoop.db
-GARMIN_DB = $(HOME)/projects/2026/garmin-database/garmin.db
+STRAVA_DB = $(HOME)/projects/2026/03-strava-database/strava.db
+WHOOP_DB  = $(HOME)/projects/2026/03-whoop-database/whoop.db
+GARMIN_DB = $(HOME)/projects/2026/03-garmin-database/garmin.db
 DBS = $(STRAVA_DB) $(WHOOP_DB) $(GARMIN_DB)
 
 .PHONY: all update clean

@@ -18,14 +18,14 @@ Live at **[health.andyreagan.com](https://health.andyreagan.com)**.
 |--------|--------|----------|
 | `bloodwork_data.yaml` | 89 biomarkers across 17 blood draws | 2013–2026 |
 | `fitness_data.yaml` | VO₂max (lab), FTP, weight, race times, lifts | 2011–2026 |
-| `~/projects/2026/strava-database/strava.db` | Weekly training: run miles, ride/run/swim hours, avg HR, watts | 2011–2026 |
-| `~/projects/2026/whoop-database/whoop.db` | Daily: HRV, recovery, RHR, strain, sleep, SpO₂, skin temp | Oct 2020–today |
-| `~/projects/2026/garmin-database/garmin.db` | Daily: steps, stress, body battery, intensity mins, sleep, RHR | 2015–today |
+| `~/projects/2026/03-strava-database/strava.db` | Weekly training: run miles, ride/run/swim hours, avg HR, watts | 2011–2026 |
+| `~/projects/2026/03-whoop-database/whoop.db` | Daily: HRV, recovery, RHR, strain, sleep, SpO₂, skin temp | Oct 2020–today |
+| `~/projects/2026/03-garmin-database/garmin.db` | Daily: steps, stress, body battery, intensity mins, sleep, RHR | 2015–today |
 
 ## Regenerating
 
 ```bash
-cd ~/projects/2026/bloodwork
+cd ~/projects/2026/03-bloodwork
 make          # rebuild everything
 make update   # alias for make (rebuild all + push)
 ```

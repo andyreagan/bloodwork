@@ -36,9 +36,9 @@ import shell
 
 HTML_FILE  = os.path.join(os.path.dirname(__file__), "fitness.html")
 
-GARMIN_DB = os.path.expanduser("~/projects/2026/garmin-database/garmin.db")
-WHOOP_DB  = os.path.expanduser("~/projects/2026/whoop-database/whoop.db")
-STRAVA_DB = os.path.expanduser("~/projects/2026/strava-database/strava.db")
+GARMIN_DB = os.path.expanduser("~/projects/2026/03-garmin-database/garmin.db")
+WHOOP_DB  = os.path.expanduser("~/projects/2026/03-whoop-database/whoop.db")
+STRAVA_DB = os.path.expanduser("~/projects/2026/03-strava-database/strava.db")
 
 BIRTH_YEAR = 1989
 
