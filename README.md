@@ -1,7 +1,7 @@
 # Health Dashboard
 
 Personal bloodwork, fitness, and recovery tracker.
-Live at **[health.andyreagan.com](https://health.andyreagan.com)**.
+Live at **[labs.andyreagan.com](https://labs.andyreagan.com)**.
 
 ## Pages
 
