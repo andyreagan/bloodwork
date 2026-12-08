@@ -41,10 +41,10 @@ from datetime import date, datetime, timedelta
 import yaml
 
 import shell
+from fitness_sources import OTHER_FILE, load_fitness
 from ranges import resolve_active
 
 BLOODWORK_FILE = os.path.join(os.path.dirname(__file__), "bloodwork_data.yaml")
-FITNESS_FILE   = os.path.join(os.path.dirname(__file__), "fitness_data.yaml")
 CORR_HTML      = os.path.join(os.path.dirname(__file__), "correlations.html")
 HTML_FILE      = os.path.join(os.path.dirname(__file__), "models.html")
 
@@ -267,17 +267,6 @@ def load_bloodwork(path):
     for k in measurements:
         measurements[k].sort(key=lambda x: x["date"])
     return measurements, ref_ranges
-
-
-def load_fitness(path):
-    if not os.path.exists(path):
-        return {}
-    with open(path, encoding="utf-8") as f:
-        data = yaml.safe_load(f) or {}
-    for k in list(data):
-        if data[k] is None:
-            data[k] = []
-    return data
 
 
 def make_prior_lookup(series, value_key="value"):
@@ -1038,7 +1027,7 @@ def main():
     print(f"  {len(measurements)} biomarkers · {len(all_dates)} draw dates")
 
     print("Loading fitness...")
-    fitness = load_fitness(FITNESS_FILE)
+    fitness = load_fitness()
 
     print("Loading WHOOP windows...")
     whoop_windows = load_whoop_windows(WHOOP_DB, all_dates)

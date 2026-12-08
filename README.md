@@ -16,8 +16,9 @@ Live at **[health.andyreagan.com](https://health.andyreagan.com)**.
 
 | Source | Signal | Coverage |
 |--------|--------|----------|
-| `bloodwork_data.yaml` | 89 biomarkers across 17 blood draws | 2013–2026 |
-| `fitness_data.yaml` | VO₂max (lab), FTP, weight, race times, lifts | 2011–2026 |
+| `bloodwork_data.yaml` | 89 biomarkers across 20 blood draws | 2013–2026 |
+| `~/projects/2026/12-health-other/other_data.yaml` | VO₂max (lab), FTP, weight, race times | 2011–2026 |
+| `~/projects/2026/12-strength-database/strength.db` | Monthly best e1RM per lift | 2023–2026 |
 | `~/projects/2026/03-strava-database/strava.db` | Weekly training: run miles, ride/run/swim hours, avg HR, watts | 2011–2026 |
 | `~/projects/2026/03-whoop-database/whoop.db` | Daily: HRV, recovery, RHR, strain, sleep, SpO₂, skin temp | Oct 2020–today |
 | `~/projects/2026/03-garmin-database/garmin.db` | Daily: steps, stress, body battery, intensity mins, sleep, RHR | 2015–today |
@@ -68,7 +69,7 @@ Planned draws and their hard deadlines. WHOOP and Function credits are use-by-a-
 | Target date | Test | Provider | Constraint |
 |-------------|------|----------|------------|
 | ~~2026-08-26~~ | Annual physical | Primary care | Done: labs drawn 2026-10-22 |
-| Mid–late Nov 2026 | WHOOP Advanced Labs (2nd of 2) | WHOOP → Quest | Test expires ~2026-12-04 (12 mo from purchase). Turn off Labs auto-renew *after* this draw. |
+| ~~Mid–late Nov 2026~~ | WHOOP Advanced Labs (2nd of 2) | WHOOP → Quest | Done: drawn 2026-11-19. Turn off Labs auto-renew. hsCRP 4.7 with WBC 8.6 on this draw; recheck hsCRP on the next one. |
 | Mid–late Jan 2027 | Function Mid-Year (60+) | Function → Quest | Use before annual renewal (~2027-04-15); 3–6 mo is only a recommendation |
 | ~2027-04-15 | Function Annual (100+), renewal | Function → Quest | Membership renews; fresh 100+ panel |
 
@@ -77,7 +78,7 @@ Planned draws and their hard deadlines. WHOOP and Function credits are use-by-a-
 | File | Purpose |
 |------|---------|
 | `bloodwork_data.yaml` | All bloodwork (draws + reference ranges) |
-| `fitness_data.yaml` | VO₂max, FTP, weight, race times, lifts |
+| `fitness_sources.py` | Loads VO₂max, FTP, weight, race times (health-other) and lifts (strength-database) |
 | `generate.py` | Main dashboard → `index.html` |
 | `generate_fitness.py` | Fitness source comparison → `fitness.html` |
 | `generate_correlations.py` | Correlation analysis → `correlations.html` |

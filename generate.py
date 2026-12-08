@@ -10,11 +10,11 @@ from datetime import date
 import yaml
 
 import shell
+from fitness_sources import OTHER_FILE, load_fitness
 from ranges import resolve_active
 
 BLOODWORK_FILE = os.path.join(os.path.dirname(__file__), "bloodwork_data.yaml")
 HTML_FILE = os.path.join(os.path.dirname(__file__), "index.html")
-FITNESS_FILE = os.path.join(os.path.dirname(__file__), "fitness_data.yaml")
 STRAVA_DB = os.path.expanduser("~/projects/2026/03-strava-database/strava.db")
 
 BIRTH_YEAR = 1989
@@ -63,19 +63,6 @@ def load_data(yaml_path: str) -> tuple[dict, dict]:
         measurements[k].sort(key=lambda x: x["date"])
 
     return measurements, ref_ranges
-
-
-def load_fitness_data(yaml_path: str) -> dict:
-    """Load fitness metrics from YAML file."""
-    if not os.path.exists(yaml_path):
-        return {}
-    with open(yaml_path, "r", encoding="utf-8") as f:
-        data = yaml.safe_load(f) or {}
-    # Normalize: ensure None for empty keys
-    for key in list(data.keys()):
-        if data[key] is None:
-            data[key] = []
-    return data
 
 
 def load_strava_data(db_path: str = STRAVA_DB) -> list[dict]:
@@ -837,7 +824,7 @@ function renderFitnessChart(card, fc) {
          <div class="metric-card placeholder">
            <div class="ph-icon">📋</div>
            <div class="ph-name">${name.split(' (')[0]}</div>
-           <div>No data yet — edit <code>fitness_data.yaml</code> to add</div>
+           <div>No data yet — edit <code>other_data.yaml</code> in health-other to add</div>
          </div>`).join('')}</div>`);
   }
 })();
@@ -924,8 +911,8 @@ def main():
     measurements, ref_ranges = load_data(BLOODWORK_FILE)
     print(f"  {len(measurements)} biomarkers loaded")
 
-    print(f"Loading fitness data from {FITNESS_FILE}...")
-    fitness = load_fitness_data(FITNESS_FILE)
+    print(f"Loading fitness data from {OTHER_FILE} and strength.db...")
+    fitness = load_fitness()
     tracked = [k for k, v in fitness.items() if v]
     print(f"  {len(tracked)} fitness metrics with data: {', '.join(tracked)}")
 

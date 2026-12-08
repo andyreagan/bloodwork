@@ -4,7 +4,7 @@ Generate correlations.html — standalone analysis page.
 
 Data sources:
   - bloodwork_data.yaml  → biomarker values per draw
-  - fitness_data.yaml    → VO₂max, weight
+  - other_data.yaml (health-other)    → VO₂max, weight
   - strava.db            → training load windows before each draw
   - whoop.db             → sleep / recovery / HRV windows before each draw
 
@@ -30,10 +30,10 @@ from datetime import date, datetime, timedelta
 import yaml
 
 import shell
+from fitness_sources import OTHER_FILE, load_fitness
 from ranges import resolve_active
 
 BLOODWORK_FILE = os.path.join(os.path.dirname(__file__), "bloodwork_data.yaml")
-FITNESS_FILE   = os.path.join(os.path.dirname(__file__), "fitness_data.yaml")
 HTML_FILE      = os.path.join(os.path.dirname(__file__), "correlations.html")
 
 STRAVA_DB  = os.path.expanduser("~/projects/2026/03-strava-database/strava.db")
@@ -137,7 +137,7 @@ def build_vo2max_series(fitness: dict, strava_db: str) -> list[dict]:
     """
     Build a dense estimated VO₂max series combining:
       1. Lab measurements (exact anchors)
-      2. VDOT from marathon / 5K times in fitness_data.yaml
+      2. VDOT from marathon / 5K times in other_data.yaml (health-other)
       3. FTP w/kg via Coggan formula, calibrated to lab anchors
 
     Returns list of {date, value, source, method} sorted by date.
@@ -433,17 +433,6 @@ def load_bloodwork(path: str) -> tuple[dict, dict]:
     for k in measurements:
         measurements[k].sort(key=lambda x: x["date"])
     return measurements, ref_ranges
-
-
-def load_fitness(path: str) -> dict:
-    if not os.path.exists(path):
-        return {}
-    with open(path, "r", encoding="utf-8") as f:
-        data = yaml.safe_load(f) or {}
-    for k in list(data):
-        if data[k] is None:
-            data[k] = []
-    return data
 
 
 def load_whoop_windows(db_path: str, draw_dates: list[str]) -> dict[str, dict]:
@@ -1496,8 +1485,8 @@ def main():
     all_dates = sorted({pt["date"] for pts in measurements.values() for pt in pts})
     print(f"  {len(measurements)} biomarkers · {len(all_dates)} draw dates")
 
-    print(f"Loading fitness from {FITNESS_FILE}...")
-    fitness = load_fitness(FITNESS_FILE)
+    print(f"Loading fitness from {OTHER_FILE}...")
+    fitness = load_fitness()
 
     print(f"Loading WHOOP windows from {WHOOP_DB}...")
     whoop_windows = load_whoop_windows(WHOOP_DB, all_dates)

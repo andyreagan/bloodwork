@@ -8,6 +8,11 @@ WHOOP_DB  = $(HOME)/projects/2026/03-whoop-database/whoop.db
 GARMIN_DB = $(HOME)/projects/2026/03-garmin-database/garmin.db
 DBS = $(STRAVA_DB) $(WHOOP_DB) $(GARMIN_DB)
 
+# VO2max, FTP, weight and race history live in health-other; lifts in
+# strength-database.  fitness_sources.py reads both.
+FITNESS = fitness_sources.py $(HOME)/projects/2026/12-health-other/other_data.yaml \
+          $(HOME)/projects/2026/12-strength-database/strength.db
+
 .PHONY: all update clean
 
 all: index.html fitness.html correlations.html models.html
@@ -17,16 +22,16 @@ update: all
 	git commit -m "Regenerate dashboards $(shell date +%Y-%m-%d)" || true
 	git push
 
-index.html: generate.py ranges.py bloodwork_data.yaml fitness_data.yaml $(STRAVA_DB)
+index.html: generate.py ranges.py bloodwork_data.yaml $(FITNESS) $(STRAVA_DB)
 	$(PYTHON) generate.py
 
-fitness.html: generate_fitness.py bloodwork_data.yaml fitness_data.yaml $(DBS)
+fitness.html: generate_fitness.py bloodwork_data.yaml $(FITNESS) $(DBS)
 	$(PYTHON) generate_fitness.py
 
-correlations.html: generate_correlations.py bloodwork_data.yaml fitness_data.yaml $(DBS)
+correlations.html: generate_correlations.py bloodwork_data.yaml $(FITNESS) $(DBS)
 	$(PYTHON) generate_correlations.py
 
-models.html: generate_models.py bloodwork_data.yaml fitness_data.yaml $(DBS)
+models.html: generate_models.py bloodwork_data.yaml $(FITNESS) $(DBS)
 	$(PYTHON) generate_models.py
 
 clean:
