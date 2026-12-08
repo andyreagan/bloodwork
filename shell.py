@@ -1,5 +1,5 @@
-"""Shared page shell for the four generated pages (index, fitness,
-correlations, models): the <head> that pulls in the dashboard kit
+"""Shared page shell for the generated pages (index, fitness,
+correlations, models, bioage): the <head> that pulls in the dashboard kit
 (ar.css / ar.js, vendored from ~/projects/2026/dashboard-kit) and the sidebar
 that links the pages together.  Plain strings — callers drop them into their
 own templates."""
@@ -9,6 +9,7 @@ PAGES = [
     ("fitness.html",      "📊", "Fitness Sources"),
     ("correlations.html", "🔬", "Correlations"),
     ("models.html",       "📐", "Models"),
+    ("bioage.html",       "⏳", "Biological age"),
 ]
 
 

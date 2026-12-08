@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-site="health">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ar-repo" content="bloodwork">
+<meta name="ar-generated" content="2026-12-08">
+<title>Andy — Biological age</title>
+<link rel="stylesheet" href="ar.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="ar.js"></script>
+<style>
+  .section-heading { margin-top: 28px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .dim { color: var(--muted); font-size: .85em; }
+  .methods p { margin: 0 0 8px; max-width: 780px; }
+  .note { margin-top: 8px; max-width: 900px; }
+  table { max-width: 1100px; }
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sidebar-logo">Andy's <span>Health</span></div>
+  <div class="nav-section">
+    <div class="nav-section-title">Pages</div>
+    <a class="nav-item" href="index.html"><span class="icon">🩸</span> Bloodwork</a>
+    <a class="nav-item" href="fitness.html"><span class="icon">📊</span> Fitness Sources</a>
+    <a class="nav-item" href="correlations.html"><span class="icon">🔬</span> Correlations</a>
+    <a class="nav-item" href="models.html"><span class="icon">📐</span> Models</a>
+    <a class="nav-item active" href="bioage.html"><span class="icon">⏳</span> Biological age</a>
+  </div>
+
+</nav>
+
+<div class="main">
+  <div class="topbar"><div>
+    <h1>Biological age</h1>
+    <div class="subtitle">From the 2026-11-19 draw (WHOOP Labs), age 37.4. Generated 2026-12-08.</div>
+  </div></div>
+  <div class="content">
+    <div class="kpi-strip"><div class="kpi-card"><div class="kpi-label">GAM Cox (NHANES III)</div><div class="kpi-value">36.4</div><div class="kpi-sub">-1.0 years vs age 37.4; death at 80</div></div><div class="kpi-card"><div class="kpi-label">Linear Cox (NHANES III)</div><div class="kpi-value">37.5</div><div class="kpi-sub">+0.2 years vs age 37.4; death at 78</div></div><div class="kpi-card"><div class="kpi-label">PhenoAge (Levine 2018)</div><div class="kpi-value">33.6</div><div class="kpi-sub">-3.8 years vs age 37.4; death at 82</div></div></div>
+
+    <h2 class="section-heading">Latest draw, by model</h2>
+    <div class="table-wrap"><table><thead><tr><th>Model</th><th>Biological age</th><th>Hazard ratio vs same-age men</th>
+      <th>Expected age at death</th><th>Reach 90</th><th>Reach 100</th></tr></thead><tbody><tr><td>GAM Cox (NHANES III)</td><td>36.4 <span class="dim">(34.6 to 37.9)</span></td><td>0.91 <span class="dim">(0.77 to 1.04)</span></td><td>79.6 <span class="dim">(78.1 to 81.3)</span></td><td>23% <span class="dim">(19% to 29%)</span></td><td>1.7% <span class="dim">(0.9% to 3.2%)</span></td></tr><tr><td>Linear Cox (NHANES III)</td><td>37.5 <span class="dim">(36.6 to 38.5)</span></td><td>1.01 <span class="dim">(0.92 to 1.11)</span></td><td>78.4 <span class="dim">(77.5 to 79.4)</span></td><td>20% <span class="dim">(17% to 23%)</span></td><td>1.1% <span class="dim">(0.7% to 1.6%)</span></td></tr><tr><td>PhenoAge (Levine 2018)</td><td>33.6</td><td>0.71</td><td>82.2</td><td>32%</td><td>4.2%</td></tr><tr><td>Average US man, same age</td><td>37.4</td><td>1.00</td><td>78.6</td><td>20%</td><td>1.1%</td></tr></tbody></table></div>
+    <div class="note">Ranges in brackets are 95% intervals from the model's own parameter uncertainty. They leave out
+      how much the blood values move from draw to draw, which the history below shows is larger. Bortz Blood Age needs cystatin C, which no draw has. It is scored for 2026-04-15 with cystatin C and any other missing input at the population mean.</div>
+
+    <h2 class="section-heading">Survival from age 37</h2>
+    <div class="chart-area" id="surv"></div><div id="surv-legend"></div>
+    <div class="note">US male life table (CDC, 2019) with every year's death rate multiplied by the model's hazard ratio,
+      held constant for life.</div>
+
+    <h2 class="section-heading">Every draw</h2>
+    <div class="chart-area" id="hist"></div><div id="hist-legend"></div>
+    <div class="table-wrap"><table><thead><tr><th>Draw</th><th>Source</th><th>Age</th>
+      <th>GAM Cox (NHANES III)</th><th>Linear Cox (NHANES III)</th><th>PhenoAge (Levine 2018)</th><th>Bortz Blood Age (partial)</th><th>GAM: age at death</th></tr></thead><tbody><tr><td>2026-11-19</td><td>WHOOP Labs</td><td>37.4</td><td>36.4 <span class="dim">(34.6 to 37.9)</span></td><td>37.5 <span class="dim">(36.6 to 38.5)</span></td><td>33.6</td><td></td><td>79.6 <span class="dim">(78.1 to 81.3)</span></td></tr><tr><td>2026-04-15</td><td>Function Health / Quest</td><td>36.8</td><td>32.6 <span class="dim">(29.8 to 35.2)</span></td><td>30.0 <span class="dim">(27.9 to 31.8)</span></td><td>26.7</td><td>25.4</td><td>82.7 <span class="dim">(80.1 to 85.5)</span></td></tr><tr><td>2025-12-04</td><td>WHOOP Labs</td><td>36.4</td><td>33.6 <span class="dim">(31.8 to 35.3)</span></td><td>32.6 <span class="dim">(30.5 to 34.3)</span></td><td>30.6</td><td></td><td>81.3 <span class="dim">(79.6 to 83.1)</span></td></tr><tr><td>2025-06-05</td><td>Labcorp / LifeForce</td><td>35.9</td><td>35.5 <span class="dim">(33.4 to 37.2)</span></td><td>34.7 <span class="dim">(33.0 to 36.2)</span></td><td>32.9</td><td></td><td>78.9 <span class="dim">(77.1 to 80.9)</span></td></tr><tr><td>2025-03-06</td><td>Labcorp / LifeForce</td><td>35.7</td><td>29.4 <span class="dim">(27.2 to 31.2)</span></td><td>30.2 <span class="dim">(28.7 to 31.5)</span></td><td>26.7</td><td></td><td>84.6 <span class="dim">(82.8 to 86.9)</span></td></tr></tbody></table></div>
+    <div class="note">Only draws with all nine inputs are scored: albumin, creatinine, glucose, hsCRP, lymphocyte %, MCV,
+      RDW, alkaline phosphatase and WBC.</div>
+
+    <h2 class="section-heading">What moves it (GAM)</h2>
+    <div class="table-wrap"><table><thead><tr><th>Input</th><th>2026-11-19</th><th>Median man</th>
+      <th>Hazard ratio vs median</th><th>Years</th><th>2026-04-15</th><th>Years</th></tr></thead>
+      <tbody><tr><td>Albumin</td><td>4.4 g/dL</td><td>4.2</td><td>0.97</td><td>-0.3</td><td>4.8</td><td>+0.4</td></tr><tr><td>Creatinine</td><td>0.96 mg/dL</td><td>0.968</td><td>1.00</td><td>+0.0</td><td>1.1</td><td>+0.3</td></tr><tr><td>Glucose</td><td>94 mg/dL</td><td>94</td><td>1.00</td><td>+0.0</td><td>95</td><td>+0.0</td></tr><tr><td>hsCRP</td><td>4.7 mg/L</td><td>2.1</td><td>1.08</td><td>+0.8</td><td>0.2</td><td>-0.0</td></tr><tr><td>Lymphocytes</td><td>20.2 %</td><td>32.2</td><td>1.19</td><td>+1.9</td><td>34.1</td><td>-0.1</td></tr><tr><td>MCV</td><td>89.1 fL</td><td>89.7</td><td>0.98</td><td>-0.2</td><td>92.6</td><td>+1.0</td></tr><tr><td>RDW</td><td>12.1 %</td><td>12.9</td><td>0.80</td><td>-2.4</td><td>12.4</td><td>-1.5</td></tr><tr><td>Alkaline phosphatase</td><td>97 U/L</td><td>84</td><td>1.02</td><td>+0.2</td><td>65</td><td>-0.2</td></tr><tr><td>WBC</td><td>8.6 K/uL</td><td>6.8</td><td>1.13</td><td>+1.3</td><td>4.5</td><td>-1.7</td></tr></tbody></table></div>
+    <div class="note">Years is the input's effect on the hazard, expressed as years of age at 37. Negative is younger.
+      The median man is the median of men aged 20 to 84 in NHANES III, not of men my age.
+      With hsCRP, WBC and lymphocyte % from 2026-04-15 and everything else from 2026-11-19, the GAM gives
+      30.5 (29.0 to 31.9) and death at 85.3.
+      The notes on the 2026-11-19 draw flag those three as likely transient.</div>
+
+    <h2 class="section-heading">How this is worked out</h2>
+    <div class="note methods">
+      <p><b>GAM Cox</b>: a Cox proportional hazards model with a smooth curve for each of the nine blood markers and
+      age, plus sex, fit on 9,926 NHANES III adults (1,758 deaths). C-index
+      0.866. Clearly non-linear inputs: Albumin 3.37, Creatinine 4.43, Glucose 5.04, Lymphocytes 2.91, MCV 2.46, RDW 3.22, Alkaline phosphatase 2.71.</p>
+      <p><b>Linear Cox</b>: the same data and inputs with one coefficient each. This is the PhenoAge form, refit so that
+      it has an interval. C-index 0.863.</p>
+      <p><b>PhenoAge</b>: Levine et al. 2018 with the published coefficients. No interval, because the paper does not
+      give the coefficient covariance.</p>
+      <p><b>Biological age</b> for the two refit models is the age at which the average man in the training data has
+      the same hazard. <b>Hazard ratio</b> is against men of the same age in the training data, who were measured in
+      1988-94. For PhenoAge and Bortz it is the model's own conversion from years to hazard.</p>
+      <p><b>Expected age at death</b> applies the hazard ratio to the 2019 US male period life table for every
+      remaining year. That assumes the ratio measured today lasts for life, and that death rates stay at 2019 levels.</p>
+      <p>The code is <a href="https://github.com/andyreagan/bloodwork/blob/main/bioage.py">bioage.py</a> and
+      <a href="https://github.com/andyreagan/bloodwork/blob/main/bioage/fit_models.R">bioage/fit_models.R</a>.</p>
+    </div>
+  </div>
+</div>
+<script>
+const D = {"dates": ["2025-03-06", "2025-06-05", "2025-12-04", "2026-04-15", "2026-11-19"], "series": [{"name": "GAM Cox (NHANES III)", "color": "var(--blue)", "dots": true, "values": [29.39, 35.45, 33.57, 32.58, 36.35]}, {"name": "Linear Cox (NHANES III)", "color": "var(--teal)", "dots": true, "values": [30.21, 34.71, 32.58, 29.97, 37.54]}, {"name": "PhenoAge (Levine 2018)", "color": "var(--orange)", "dots": true, "values": [26.69, 32.93, 30.57, 26.71, 33.56]}, {"name": "Bortz Blood Age (partial)", "color": "var(--pink)", "dots": true, "values": [null, null, null, 25.36, null]}, {"name": "Age", "color": "var(--gray)", "dashed": true, "values": [35.68, 35.93, 36.43, 36.79, 37.39]}], "surv": {"x": ["37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105"], "series": [{"name": "Average US man", "color": "var(--gray)", "values": [1.0, 0.9977, 0.9953, 0.9928, 0.9903, 0.9876, 0.9848, 0.9819, 0.9788, 0.9755, 0.972, 0.9682, 0.9642, 0.9599, 0.9552, 0.9502, 0.9447, 0.9386, 0.932, 0.9249, 0.9171, 0.9089, 0.9, 0.8905, 0.8803, 0.8694, 0.8579, 0.8458, 0.8331, 0.8197, 0.8057, 0.7909, 0.7754, 0.7592, 0.7422, 0.7245, 0.706, 0.686, 0.665, 0.6424, 0.6186, 0.5931, 0.5663, 0.538, 0.5084, 0.4776, 0.4453, 0.412, 0.3776, 0.3422, 0.3067, 0.271, 0.2358, 0.2018, 0.1694, 0.1394, 0.1122, 0.0881, 0.0675, 0.0503, 0.0364, 0.0255, 0.0173, 0.0114, 0.0072, 0.0043, 0.0024, 0.0013, 0.0006]}, {"name": "GAM", "color": "var(--blue)", "values": [1.0, 0.9979, 0.9957, 0.9935, 0.9912, 0.9887, 0.9862, 0.9835, 0.9807, 0.9777, 0.9745, 0.9711, 0.9675, 0.9635, 0.9593, 0.9547, 0.9496, 0.9441, 0.9381, 0.9316, 0.9245, 0.9169, 0.9088, 0.9001, 0.8907, 0.8807, 0.8701, 0.859, 0.8472, 0.8349, 0.8219, 0.8082, 0.7938, 0.7787, 0.763, 0.7464, 0.729, 0.7103, 0.6905, 0.6692, 0.6467, 0.6225, 0.5968, 0.5697, 0.5412, 0.5113, 0.4799, 0.4471, 0.4131, 0.3779, 0.342, 0.3057, 0.2695, 0.2339, 0.1996, 0.1672, 0.1373, 0.1103, 0.0866, 0.0663, 0.0494, 0.0358, 0.0252, 0.0172, 0.0113, 0.0071, 0.0042, 0.0024, 0.0013]}, {"name": "GAM, 95% interval", "color": "var(--blue)", "dashed": true, "values": [1.0, 0.9982, 0.9964, 0.9945, 0.9925, 0.9904, 0.9883, 0.986, 0.9836, 0.981, 0.9783, 0.9754, 0.9723, 0.9689, 0.9653, 0.9613, 0.957, 0.9523, 0.9471, 0.9415, 0.9355, 0.9289, 0.9219, 0.9144, 0.9063, 0.8977, 0.8885, 0.8788, 0.8686, 0.8578, 0.8465, 0.8345, 0.8218, 0.8085, 0.7946, 0.7799, 0.7644, 0.7477, 0.73, 0.7108, 0.6904, 0.6684, 0.6449, 0.6199, 0.5934, 0.5655, 0.5358, 0.5045, 0.4717, 0.4373, 0.4018, 0.3652, 0.3281, 0.2909, 0.2542, 0.2187, 0.185, 0.1536, 0.125, 0.0996, 0.0776, 0.059, 0.0438, 0.0316, 0.0221, 0.0149, 0.0096, 0.0059, 0.0034]}, {"name": "GAM, 95% interval", "color": "var(--blue)", "dashed": true, "values": [1.0, 0.9976, 0.9951, 0.9925, 0.9899, 0.9871, 0.9842, 0.9811, 0.9779, 0.9744, 0.9708, 0.9669, 0.9627, 0.9582, 0.9533, 0.9481, 0.9423, 0.9361, 0.9292, 0.9217, 0.9137, 0.9051, 0.8959, 0.886, 0.8755, 0.8642, 0.8523, 0.8397, 0.8265, 0.8127, 0.7982, 0.7829, 0.7669, 0.7502, 0.7328, 0.7145, 0.6955, 0.675, 0.6534, 0.6303, 0.6059, 0.5799, 0.5526, 0.5238, 0.4938, 0.4626, 0.4301, 0.3965, 0.3621, 0.3268, 0.2914, 0.2562, 0.2216, 0.1883, 0.1569, 0.1281, 0.1021, 0.0794, 0.0601, 0.0442, 0.0315, 0.0218, 0.0145, 0.0094, 0.0058, 0.0034, 0.0019, 0.001, 0.0005]}, {"name": "PhenoAge", "color": "var(--orange)", "values": [1.0, 0.9984, 0.9967, 0.9949, 0.9931, 0.9912, 0.9892, 0.9871, 0.9849, 0.9826, 0.9801, 0.9774, 0.9745, 0.9714, 0.9681, 0.9644, 0.9605, 0.9561, 0.9514, 0.9462, 0.9406, 0.9346, 0.9281, 0.9212, 0.9137, 0.9057, 0.8972, 0.8882, 0.8787, 0.8687, 0.8581, 0.847, 0.8352, 0.8228, 0.8097, 0.796, 0.7815, 0.7658, 0.7491, 0.731, 0.7117, 0.6909, 0.6686, 0.6447, 0.6195, 0.5926, 0.564, 0.5337, 0.5018, 0.4681, 0.4331, 0.3968, 0.3596, 0.322, 0.2845, 0.2478, 0.2125, 0.1791, 0.1483, 0.1204, 0.0957, 0.0745, 0.0566, 0.042, 0.0303, 0.0211, 0.0141, 0.009, 0.0055]}]}};
+AR.lineChart('#hist', {x: D.dates, series: D.series, height: 280});
+AR.legend('#hist-legend', D.series);
+AR.lineChart('#surv', {x: D.surv.x, series: D.surv.series, height: 280, yFmt: v => Math.round(v * 100) + '%'});
+AR.legend('#surv-legend', D.surv.series.filter((s, i) => i !== 3));
+</script>
+</body>
+</html>

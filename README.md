@@ -12,6 +12,24 @@ Live at **[labs.andyreagan.com](https://labs.andyreagan.com)**.
 | **Correlations** | `/correlations.html` | Raw + age-adjusted partial r between all biomarkers and 29 covariates (WHOOP/Strava/Garmin/Life) |
 | **Models** | `/models.html` | LOO cross-validated OLS models: age-only + age + best wearable predictor, next-draw predictions |
 
+## Biological age
+
+`bioage.html` scores every draw that has the nine PhenoAge inputs with
+PhenoAge (published coefficients) and two Cox models refit on NHANES III, one
+linear and one GAM, and turns each into a biological age, a hazard ratio
+against same-age men, and an expected age at death from the 2019 US male life
+table. The refit models carry 95% intervals from their coefficient
+uncertainty. Method and caveats are at the top of `bioage.py`.
+
+`bioage/models.json` holds the fitted models. To refit (needs R with mgcv, and
+the training file from `~/projects/2024/12-NHANES`):
+
+```bash
+Rscript bioage/fit_models.R
+```
+
+`bioage.json` is the latest result, read by the home page.
+
 ## Data sources
 
 | Source | Signal | Coverage |

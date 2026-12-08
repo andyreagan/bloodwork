@@ -15,7 +15,7 @@ FITNESS = fitness_sources.py $(HOME)/projects/2026/12-health-other/other_data.ya
 
 .PHONY: all update clean
 
-all: index.html fitness.html correlations.html models.html
+all: index.html fitness.html correlations.html models.html bioage.html
 
 update: all
 	git add -A
@@ -34,5 +34,8 @@ correlations.html: generate_correlations.py bloodwork_data.yaml $(FITNESS) $(DBS
 models.html: generate_models.py bloodwork_data.yaml $(FITNESS) $(DBS)
 	$(PYTHON) generate_models.py
 
+bioage.html: generate_bioage.py bioage.py bioage/models.json bloodwork_data.yaml shell.py ar.js
+	$(PYTHON) generate_bioage.py
+
 clean:
-	rm -f index.html fitness.html correlations.html models.html
+	rm -f index.html fitness.html correlations.html models.html bioage.html bioage.json
