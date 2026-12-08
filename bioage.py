@@ -14,6 +14,11 @@ Four models, scored for every draw that has the inputs:
 
 linear and gam come from bioage/models.json (bioage/fit_models.R).
 
+None of the four has a fitness input.  fitness_group() and score_fitness()
+put one on top of the GAM: the hazard ratio for a treadmill fitness group
+from Mandsager 2018 multiplies the GAM's hazard ratio, as if fitness and the
+blood markers were independent.  They are not, so this overstates the gain.
+
 For each model and draw:
   bio_age      the age at which an average man has this risk
   hr           hazard ratio against men of the same age
@@ -30,6 +35,7 @@ for life.
 """
 import json
 import math
+import random
 from datetime import date
 from pathlib import Path
 
@@ -189,6 +195,45 @@ def score_gam(f: dict, model: dict) -> dict:
     out = _result(f["age"], lp, model["peer"], draws)
     out["terms"] = {k: interp(t[k]["x"], t[k]["fit"], f[k]) for k in FEATURES}
     return out
+
+
+# Mandsager et al. 2018, JAMA Netw Open 1(6):e183605.  Table 2, men: lower
+# bound in METs of below average, above average, high and elite, by age.
+# Groups are the 25th, 50th, 75th and 97.7th percentiles of the cohort.
+MANDSAGER_MEN = [(18, (10.8, 13.0, 14.0, 16.3)), (20, (10.3, 12.0, 13.7, 15.7)), (30, (10.0, 11.2, 13.0, 15.0)),
+                 (40, (9.8, 11.0, 12.5, 14.7)), (50, (8.2, 10.0, 11.4, 14.0)), (60, (7.0, 8.5, 10.0, 13.0)),
+                 (70, (6.0, 7.0, 8.5, 11.5)), (80, (5.1, 6.3, 7.3, 10.0))]
+FITNESS_GROUPS = ["low", "below average", "above average", "high", "elite"]
+# Figure 2C: adjusted hazard ratio of the low group against each group, 95% CI
+MANDSAGER_LOW_VS = {"low": (1.0, 1.0, 1.0), "below average": (1.95, 1.86, 2.04), "above average": (2.75, 2.61, 2.89),
+                    "high": (3.90, 3.67, 4.14), "elite": (5.04, 4.10, 6.20)}
+FITNESS_SHARE = {"low": 0.25, "below average": 0.25, "above average": 0.25, "high": 0.226, "elite": 0.024}
+# hazard of the average cohort member against the low group
+FITNESS_MEAN = sum(FITNESS_SHARE[g] / MANDSAGER_LOW_VS[g][0] for g in FITNESS_GROUPS)
+MET = 3.5   # ml/kg/min
+
+
+def fitness_group(vo2max: float, age: float) -> str:
+    cuts = [c for a, c in MANDSAGER_MEN if a <= age][-1]
+    return FITNESS_GROUPS[sum(vo2max / MET >= c for c in cuts)]
+
+
+def fitness_hr(group: str) -> float:
+    """Hazard ratio of a fitness group against the average cohort member."""
+    return 1 / MANDSAGER_LOW_VS[group][0] / FITNESS_MEAN
+
+
+def score_fitness(f: dict, model: dict, group: str) -> dict:
+    """The GAM with a fitness group's hazard ratio multiplied in.  The interval
+    adds the published interval on that ratio to the GAM's own."""
+    hr, lo, hi = MANDSAGER_LOW_VS[group]
+    mu, sd = -math.log(hr * FITNESS_MEAN), (math.log(hi) - math.log(lo)) / (2 * 1.96)
+    r = random.Random(2018)
+    t = model["terms"]
+    lp = sum(interp(t[k]["x"], t[k]["fit"], f[k]) for k in FEATURES)
+    draws = ((sum(interp(t[k]["x"], t[k]["draws"][i], f[k]) for k in FEATURES) + r.gauss(mu, sd), pc)
+             for i, pc in enumerate(model["peer_draws"]))
+    return _result(f["age"], lp + mu, model["peer"], draws)
 
 
 def score_linear(f: dict, model: dict) -> dict:

@@ -34,7 +34,7 @@ correlations.html: generate_correlations.py bloodwork_data.yaml $(FITNESS) $(DBS
 models.html: generate_models.py bloodwork_data.yaml $(FITNESS) $(DBS)
 	$(PYTHON) generate_models.py
 
-bioage.html: generate_bioage.py bioage.py bioage/models.json bloodwork_data.yaml shell.py ar.js
+bioage.html: generate_bioage.py bioage.py $(FITNESS) bioage/models.json bloodwork_data.yaml shell.py ar.js
 	$(PYTHON) generate_bioage.py
 
 clean:

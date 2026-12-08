@@ -46,6 +46,25 @@
     <div class="note">Ranges in brackets are 95% intervals from the model's own parameter uncertainty. They leave out
       how much the blood values move from draw to draw, which the history below shows is larger. Bortz Blood Age needs cystatin C, which no draw has. It is scored for 2026-04-15 with cystatin C and any other missing input at the population mean.</div>
 
+    <h2 class="section-heading">With fitness</h2>
+    <div class="table-wrap"><table><thead><tr><th></th><th>Fitness hazard ratio vs average</th><th>Combined hazard ratio</th>
+      <th>Biological age</th><th>Expected age at death</th><th>Reach 90</th><th>Reach 100</th></tr></thead>
+      <tbody><tr><td>GAM, blood only</td><td>1.00</td><td>0.91 <span class="dim">(0.77 to 1.04)</span></td><td>36.4 <span class="dim">(34.6 to 37.9)</span></td><td>79.6 <span class="dim">(78.1 to 81.3)</span></td><td>23% <span class="dim">(19% to 29%)</span></td><td>1.7% <span class="dim">(0.9% to 3.2%)</span></td></tr><tr><td>GAM with fitness: elite (mine)</td><td>0.37</td><td>0.34 <span class="dim">(0.27 to 0.42)</span></td><td>25.8 <span class="dim">(23.1 to 28.2)</span></td><td>89.9 <span class="dim">(87.6 to 92.2)</span></td><td>58% <span class="dim">(51% to 65%)</span></td><td>22.0% <span class="dim">(15.2% to 29.9%)</span></td></tr><tr><td>GAM with fitness: high</td><td>0.48</td><td>0.44 <span class="dim">(0.37 to 0.51)</span></td><td>28.5 <span class="dim">(26.7 to 30.1)</span></td><td>87.2 <span class="dim">(85.6 to 88.9)</span></td><td>50% <span class="dim">(44% to 55%)</span></td><td>14.1% <span class="dim">(10.2% to 19.0%)</span></td></tr><tr><td>GAM with fitness: above average</td><td>0.68</td><td>0.62 <span class="dim">(0.53 to 0.72)</span></td><td>32.3 <span class="dim">(30.5 to 33.9)</span></td><td>83.6 <span class="dim">(82.0 to 85.3)</span></td><td>37% <span class="dim">(31% to 43%)</span></td><td>6.2% <span class="dim">(3.9% to 9.5%)</span></td></tr></tbody></table></div>
+    <div class="note">None of the models above has a fitness input. This multiplies the GAM's hazard ratio by one for
+      treadmill fitness from <a href="https://doi.org/10.1001/jamanetworkopen.2018.3605">Mandsager et al. 2018</a>
+      (122,007 patients, 13,637 deaths). My last lab VO2max was 55.1 ml/kg/min (2025), which is
+      15.7 METs. For men aged 30 to 39 the paper's groups
+      start at 10.0 (below average), 11.2 (above average), 13.0 (high) and 15.0 METs (elite), so
+      that is "elite". Against the low group the paper's adjusted hazard ratios are 0.51,
+      0.36, 0.26 and 0.20; the column here
+      is against the average patient instead.
+      <br>Reasons to read these as an upper bound: (1) the two hazard ratios are multiplied as if fitness and blood
+      markers were independent, and the paper did not adjust for any blood marker, so some of the fitness effect is
+      already in the blood score; (2) under age 50 the paper found no difference between elite and high (hazard ratio
+      0.88, 0.44 to 1.73), which is why the high row is shown; (3) the paper's METs are estimated from treadmill speed
+      and grade, which reads higher than measured oxygen uptake; (4) the patients were referred for a stress test, so
+      the average patient is not the average man; (5) the test is from 2025.</div>
+
     <h2 class="section-heading">Survival from age 37</h2>
     <div class="chart-area" id="surv"></div><div id="surv-legend"></div>
     <div class="note">US male life table (CDC, 2019) with every year's death rate multiplied by the model's hazard ratio,

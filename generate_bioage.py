@@ -7,8 +7,11 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
+import yaml
+
 import bioage
 import shell
+from fitness_sources import OTHER_FILE
 
 HERE = Path(__file__).parent
 NAMES = {"gam": "GAM Cox (NHANES III)", "linear": "Linear Cox (NHANES III)",
@@ -54,6 +57,21 @@ def build() -> tuple[str, dict]:
         for k, m in last["models"].items())
     table += (f'<tr><td>Average US man, same age</td><td>{age:.1f}</td><td>1.00</td><td>{avg["death_age"]:.1f}</td>'
               f'<td>{avg["p90"]:.0%}</td><td>{avg["p100"]:.1%}</td></tr>')
+
+    # Fitness on top of the GAM (Mandsager 2018)
+    vo2 = sorted(yaml.safe_load(Path(OTHER_FILE).read_text())["vo2max"], key=lambda e: e["date"])[-1]
+    vo2_val = vo2.get("value_15s", vo2["value"])
+    group = bioage.fitness_group(vo2_val, age)
+    cuts = [c for a, c in bioage.MANDSAGER_MEN if a <= age][-1]
+    fit = {g: bioage.score_fitness(last["features"], gam, g) for g in dict.fromkeys([group, "high", "above average"])}
+    fit_table = (f'<tr><td>GAM, blood only</td><td>1.00</td><td>{rng(last["models"]["gam"], "hr", 2)}</td>'
+                 f'<td>{rng(last["models"]["gam"], "bio_age")}</td><td>{rng(last["models"]["gam"], "death_age")}</td>'
+                 f'<td>{rng(last["models"]["gam"], "p90", 0, True)}</td><td>{rng(last["models"]["gam"], "p100", 1, True)}</td></tr>')
+    fit_table += "".join(
+        f'<tr><td>GAM with fitness: {g}{" (mine)" if g == group else ""}</td><td>{bioage.fitness_hr(g):.2f}</td>'
+        f'<td>{rng(m, "hr", 2)}</td><td>{rng(m, "bio_age")}</td><td>{rng(m, "death_age")}</td>'
+        f'<td>{rng(m, "p90", 0, True)}</td><td>{rng(m, "p100", 1, True)}</td></tr>' for g, m in fit.items())
+    low_vs = bioage.MANDSAGER_LOW_VS
 
     # What each input does in the GAM, against the median man in the training data
     slope = gam["peer"][1] + 2 * gam["peer"][2] * age        # log hazard per year of age
@@ -129,6 +147,25 @@ def build() -> tuple[str, dict]:
     <div class="note">Ranges in brackets are 95% intervals from the model's own parameter uncertainty. They leave out
       how much the blood values move from draw to draw, which the history below shows is larger. {bortz_note}</div>
 
+    <h2 class="section-heading">With fitness</h2>
+    <div class="table-wrap"><table><thead><tr><th></th><th>Fitness hazard ratio vs average</th><th>Combined hazard ratio</th>
+      <th>Biological age</th><th>Expected age at death</th><th>Reach 90</th><th>Reach 100</th></tr></thead>
+      <tbody>{fit_table}</tbody></table></div>
+    <div class="note">None of the models above has a fitness input. This multiplies the GAM's hazard ratio by one for
+      treadmill fitness from <a href="https://doi.org/10.1001/jamanetworkopen.2018.3605">Mandsager et al. 2018</a>
+      (122,007 patients, 13,637 deaths). My last lab VO2max was {vo2_val} ml/kg/min ({vo2["date"][:4]}), which is
+      {vo2_val / bioage.MET:.1f} METs. For men aged {int(age // 10 * 10)} to {int(age // 10 * 10 + 9)} the paper's groups
+      start at {cuts[0]} (below average), {cuts[1]} (above average), {cuts[2]} (high) and {cuts[3]} METs (elite), so
+      that is "{group}". Against the low group the paper's adjusted hazard ratios are {1 / low_vs["below average"][0]:.2f},
+      {1 / low_vs["above average"][0]:.2f}, {1 / low_vs["high"][0]:.2f} and {1 / low_vs["elite"][0]:.2f}; the column here
+      is against the average patient instead.
+      <br>Reasons to read these as an upper bound: (1) the two hazard ratios are multiplied as if fitness and blood
+      markers were independent, and the paper did not adjust for any blood marker, so some of the fitness effect is
+      already in the blood score; (2) under age 50 the paper found no difference between elite and high (hazard ratio
+      0.88, 0.44 to 1.73), which is why the high row is shown; (3) the paper's METs are estimated from treadmill speed
+      and grade, which reads higher than measured oxygen uptake; (4) the patients were referred for a stress test, so
+      the average patient is not the average man; (5) the test is from {vo2["date"][:4]}.</div>
+
     <h2 class="section-heading">Survival from age {age:.0f}</h2>
     <div class="chart-area" id="surv"></div><div id="surv-legend"></div>
     <div class="note">US male life table (CDC, 2019) with every year's death rate multiplied by the model's hazard ratio,
@@ -185,6 +222,9 @@ AR.legend('#surv-legend', D.surv.series.filter((s, i) => i !== 3));
                "models": {k: {kk: (round(v, 4) if isinstance(v, float) else v) for kk, v in m.items()
                               if kk in ("bio_age", "hr", "death_age", "p90", "p100", "ci")}
                           for k, m in last["models"].items()},
+               "fitness": {"group": group, "vo2max": vo2_val, "vo2max_date": vo2["date"],
+                           **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in fit[group].items()
+                              if k in ("bio_age", "hr", "death_age", "p90", "p100", "ci")}},
                "history": [{"date": r["date"], **{k: round(m["bio_age"], 2) for k, m in r["models"].items()}} for r in rows]}
     return html, summary
 

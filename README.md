@@ -21,6 +21,13 @@ against same-age men, and an expected age at death from the 2019 US male life
 table. The refit models carry 95% intervals from their coefficient
 uncertainty. Method and caveats are at the top of `bioage.py`.
 
+None of those models has a fitness input. The "With fitness" table multiplies
+the GAM's hazard ratio by the one for a treadmill fitness group from Mandsager
+2018, using the latest lab VO2max in `12-health-other/other_data.yaml`. It
+treats fitness and blood markers as independent, so it is an upper bound. Not
+done: estimating that overlap from NHANES 1999-2004, which has a treadmill
+VO2max estimate alongside the same blood markers.
+
 `bioage/models.json` holds the fitted models. To refit (needs R with mgcv, and
 the training file from `~/projects/2024/12-NHANES`):
 
