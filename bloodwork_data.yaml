@@ -3329,3 +3329,78 @@ draws:
     Fasting except for black coffee before the draw.
     Flagged out of range by the lab: Glucose 107 (high vs 70-99); caffeine may have
     nudged it up.
+- date: '2026-11-19'
+  source: WHOOP Labs
+  measurements:
+    Iron: {value: 78.0, unit: ug/dL}
+    TIBC: {value: 266.0, unit: ug/dL}
+    Transferrin Saturation: {value: 29.0, unit: '%'}
+    Ferritin: {value: 122.0, unit: ng/mL}
+    Testosterone: {value: 503.0, unit: ng/dL}
+    Free Testosterone: {value: 97.6, unit: pg/mL}
+    SHBG: {value: 23.0, unit: nmol/L}
+    Cholesterol: {value: 132.0, unit: mg/dL}
+    HDL: {value: 50.0, unit: mg/dL}
+    Triglycerides: {value: 119.0, unit: mg/dL}
+    LDL: {value: 61.0, unit: mg/dL, note: calculated (Martin-Hopkins)}
+    Cardiac Risk Ratio: {value: 2.6, unit: ''}
+    Non-HDL: {value: 82.0, unit: mg/dL}
+    Glucose: {value: 94.0, unit: mg/dL}
+    BUN: {value: 17.0, unit: mg/dL}
+    Creatinine: {value: 0.96, unit: mg/dL}
+    eGFR: {value: 104.0, unit: mL/min/1.73m2}
+    Sodium: {value: 139.0, unit: mmol/L}
+    Potassium: {value: 4.6, unit: mmol/L}
+    Chloride: {value: 103.0, unit: mmol/L}
+    CO2: {value: 28.0, unit: mmol/L}
+    Calcium: {value: 9.6, unit: mg/dL}
+    Total Protein: {value: 6.8, unit: g/dL}
+    Albumin: {value: 4.4, unit: g/dL}
+    Globulin: {value: 2.4, unit: g/dL}
+    A/G Ratio: {value: 1.8, unit: ''}
+    Total Bilirubin: {value: 0.7, unit: mg/dL}
+    Alkaline Phosphatase: {value: 97.0, unit: U/L}
+    AST: {value: 24.0, unit: U/L}
+    ALT: {value: 31.0, unit: U/L}
+    Lipoprotein(a): {value: 10.0, unit: nmol/L, note: reported as <10; value is the assay reporting limit}
+    WBC: {value: 8.6, unit: K/uL}
+    RBC: {value: 5.15, unit: M/uL}
+    Hemoglobin: {value: 15.3, unit: g/dL}
+    Hematocrit: {value: 45.9, unit: '%'}
+    MCV: {value: 89.1, unit: fL}
+    MCH: {value: 29.7, unit: pg}
+    MCHC: {value: 33.3, unit: g/dL}
+    RDW: {value: 12.1, unit: '%'}
+    Platelets: {value: 277.0, unit: K/uL}
+    MPV: {value: 9.6, unit: fL}
+    Neutrophils (Absolute): {value: 6.158, unit: K/uL}
+    Lymphocytes (Absolute): {value: 1.737, unit: K/uL}
+    Monocytes (Absolute): {value: 0.516, unit: K/uL}
+    Eosinophils (Absolute): {value: 0.155, unit: K/uL}
+    Basophils (Absolute): {value: 0.034, unit: K/uL}
+    Neutrophils (%): {value: 71.6, unit: '%'}
+    Lymphocytes (%): {value: 20.2, unit: '%'}
+    Monocytes (%): {value: 6.0, unit: '%'}
+    Eosinophils (%): {value: 1.8, unit: '%'}
+    Basophils (%): {value: 0.4, unit: '%'}
+    hsCRP: {value: 4.7, unit: mg/L}
+    Homocysteine: {value: 9.5, unit: umol/L}
+    Cortisol: {value: 13.1, unit: µg/dL}
+    DHEA-S: {value: 201.0, unit: ug/dL}
+    Insulin: {value: 5.7, unit: uIU/mL}
+    TSH: {value: 1.47, unit: mIU/L}
+    Estradiol: {value: 35.0, unit: pg/mL}
+    FSH: {value: 4.9, unit: mIU/mL}
+    LH: {value: 6.4, unit: mIU/mL}
+    Vitamin D: {value: 29.0, unit: ng/mL}
+    HbA1c: {value: 5.8, unit: '%'}
+    Apolipoprotein B: {value: 60.0, unit: mg/dL}
+  notes: |-
+    WHOOP Advanced Labs (2nd of 2), drawn at Quest Diagnostics 2026-11-19 10:21 EST (fasting).
+    Reported 2026-12-02. Transcribed from the Quest result PDF.
+    Flagged out of range by the lab: hsCRP 4.7 (high), HbA1c 5.8 (high vs <5.7),
+    Vitamin D 29 (low vs 30-100).
+    hsCRP 4.7 came with WBC 8.6 and neutrophils 6.16 K/uL, about double the Dec 2025
+    values (0.2, 4.3, 2.50), which reads as a transient infection/inflammation at the
+    time of the draw; the lab suggests a retest in 1-2 weeks to rule that out.
+    Lp(a) reported as <10 and stored at that limit.
