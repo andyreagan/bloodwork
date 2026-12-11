@@ -9,8 +9,10 @@ Live at **[labs.andyreagan.com](https://labs.andyreagan.com)**.
 |------|-----|---------------|
 | **Dashboard** | `/` | Latest values for 89 biomarkers + VO₂max top card, trend arrows, panel charts |
 | **Fitness Sources** | `/fitness.html` | Garmin vs WHOOP head-to-head comparison, combined monthly trends, source coverage |
-| **Correlations** | `/correlations.html` | Raw + age-adjusted partial r between all biomarkers and 29 covariates (WHOOP/Strava/Garmin/Life) |
-| **Models** | `/models.html` | LOO cross-validated OLS models: age-only + age + best wearable predictor, next-draw predictions |
+
+Correlations and models moved to the health-home repo on 2026-12-11
+([health.andyreagan.com/correlations.html](https://health.andyreagan.com/correlations.html));
+`correlations.html` and `models.html` here are redirects.
 
 ## Biological age
 
@@ -61,8 +63,6 @@ Or individually:
 ```bash
 python generate.py              # → index.html
 python generate_fitness.py      # → fitness.html
-python generate_correlations.py # → correlations.html
-python generate_models.py       # → models.html
 ```
 
 ## Adding a new blood draw
@@ -106,8 +106,6 @@ Planned draws and their hard deadlines. WHOOP and Function credits are use-by-a-
 | `fitness_sources.py` | Loads VO₂max, FTP, weight, race times (health-other) and lifts (strength-database) |
 | `generate.py` | Main dashboard → `index.html` |
 | `generate_fitness.py` | Fitness source comparison → `fitness.html` |
-| `generate_correlations.py` | Correlation analysis → `correlations.html` |
-| `generate_models.py` | Predictive models → `models.html` |
 | `Makefile` | `make` rebuilds all four pages |
 
 ## Statistical approach

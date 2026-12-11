@@ -15,7 +15,7 @@ FITNESS = fitness_sources.py $(HOME)/projects/2026/12-health-other/other_data.ya
 
 .PHONY: all update clean
 
-all: index.html fitness.html correlations.html models.html bioage.html
+all: index.html fitness.html bioage.html
 
 update: all
 	git add -A
@@ -28,14 +28,11 @@ index.html: generate.py ranges.py bloodwork_data.yaml $(FITNESS) $(STRAVA_DB)
 fitness.html: generate_fitness.py bloodwork_data.yaml $(FITNESS) $(DBS)
 	$(PYTHON) generate_fitness.py
 
-correlations.html: generate_correlations.py bloodwork_data.yaml $(FITNESS) $(DBS)
-	$(PYTHON) generate_correlations.py
-
-models.html: generate_models.py bloodwork_data.yaml $(FITNESS) $(DBS)
-	$(PYTHON) generate_models.py
+# correlations.html and models.html are redirects: those pages are built in
+# the health-home repo (health.andyreagan.com) since 2026-12-11.
 
 bioage.html: generate_bioage.py bioage.py $(FITNESS) bioage/models.json bloodwork_data.yaml shell.py ar.js
 	$(PYTHON) generate_bioage.py
 
 clean:
-	rm -f index.html fitness.html correlations.html models.html bioage.html bioage.json
+	rm -f index.html fitness.html bioage.html bioage.json
