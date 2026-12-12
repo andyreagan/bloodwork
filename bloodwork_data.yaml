@@ -2454,8 +2454,9 @@ draws:
       value: 4.1
       unit: mIU/mL
     Free Testosterone:
-      value: 127.7
-      unit: pg/mL
+      value: 12.77
+      unit: ng/dL
+      note: reported as 127.7 pg/mL
     Globulin:
       value: 2.3
       unit: g/dL
@@ -2638,8 +2639,9 @@ draws:
       value: 4.2
       unit: mIU/mL
     Free Testosterone:
-      value: 153.5
-      unit: pg/mL
+      value: 15.35
+      unit: ng/dL
+      note: reported as 153.5 pg/mL
     Globulin:
       value: 2.2
       unit: g/dL
@@ -2825,8 +2827,9 @@ draws:
       value: 81.0
       unit: ng/mL
     Free Testosterone:
-      value: 93.2
-      unit: pg/mL
+      value: 9.32
+      unit: ng/dL
+      note: reported as 93.2 pg/mL
     Globulin:
       value: 2.2
       unit: g/dL
@@ -3052,8 +3055,9 @@ draws:
       value: 1.1
       unit: ng/dL
     Free Testosterone:
-      value: 113.1
-      unit: pg/mL
+      value: 11.31
+      unit: ng/dL
+      note: reported as 113.1 pg/mL
     GGT:
       value: 57.0
       unit: U/L
@@ -3337,7 +3341,7 @@ draws:
     Transferrin Saturation: {value: 29.0, unit: '%'}
     Ferritin: {value: 122.0, unit: ng/mL}
     Testosterone: {value: 503.0, unit: ng/dL}
-    Free Testosterone: {value: 97.6, unit: pg/mL}
+    Free Testosterone: {value: 9.76, unit: ng/dL, note: 'reported as 97.6 pg/mL (Quest range 35.0-155.0)'}
     SHBG: {value: 23.0, unit: nmol/L}
     Cholesterol: {value: 132.0, unit: mg/dL}
     HDL: {value: 50.0, unit: mg/dL}
